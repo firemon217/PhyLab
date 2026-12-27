@@ -1,5 +1,6 @@
 using PhyLab.Core.Abstractions;
 using PhyLab.Core.Models;
+using PhyLab.Core.Simulation;
 
 namespace PhyLab.Core.Physics;
 
@@ -7,7 +8,7 @@ public sealed class FreeFallModel : IPhysicsModel
 {
     private readonly FreeFallParameters _parameters;
     private readonly double _impactTime;
-    private double _timeError;
+    private readonly SimulationClock _clock = new();
 
     public FreeFallState CurrentState { get; private set; }
     SimulationState IPhysicsModel.CurrentState => CurrentState;
@@ -23,18 +24,9 @@ public sealed class FreeFallModel : IPhysicsModel
 
     public void Step(double deltaTime)
     {
-        if (!double.IsFinite(deltaTime) || deltaTime <= 0)
-            throw new ArgumentOutOfRangeException(nameof(deltaTime));
-
+        double time = _clock.Advance(deltaTime, _impactTime);
         if (IsCompleted)
             return;
-
-        // Суммирование Кэхэна компенсирует округление при накоплении малых шагов.
-        double step = deltaTime - _timeError;
-        double nextTime = CurrentState.Time + step;
-        _timeError = (nextTime - CurrentState.Time) - step;
-
-        double time = Math.Min(nextTime, _impactTime);
         double velocity = -_parameters.Gravity * time;
         double height = time == _impactTime
             ? 0
@@ -45,7 +37,7 @@ public sealed class FreeFallModel : IPhysicsModel
 
     public void Reset()
     {
-        _timeError = 0;
+        _clock.Reset();
         CurrentState = new FreeFallState(0, _parameters.Height, 0);
     }
 }
