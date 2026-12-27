@@ -8,6 +8,11 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="ScottPlot.WPF" Version="5.1.59" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="../PhyLab.Core/PhyLab.Core.csproj" />
     <ProjectReference Include="../PhyLab.Infrastructure/PhyLab.Infrastructure.csproj" />
   </ItemGroup>
