@@ -92,14 +92,5 @@
             </Setter.Value>
         </Setter>
     </Style>
-    <DrawingBrush x:Key="GridLines" TileMode="Tile" Viewport="0,0,40,40" ViewportUnits="Absolute"
-                  Viewbox="0,0,40,40" ViewboxUnits="Absolute">
-        <DrawingBrush.Drawing>
-            <GeometryDrawing Geometry="M 0,40 L 0,0 40,0">
-                <GeometryDrawing.Pen>
-                    <Pen Brush="{StaticResource Line}" Thickness="1.5"/>
-                </GeometryDrawing.Pen>
-            </GeometryDrawing>
-        </DrawingBrush.Drawing>
-    </DrawingBrush>
 </ResourceDictionary>
+

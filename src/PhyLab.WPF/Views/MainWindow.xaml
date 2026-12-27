@@ -49,10 +49,7 @@
             <Border Style="{StaticResource Panel}">
                 <DockPanel>
                     <TextBlock DockPanel.Dock="Top" Text="ДВИЖЕНИЕ" Style="{StaticResource Section}"/>
-                    <Border Background="{StaticResource GridLines}" Margin="12,4,12,10"
-                            BorderBrush="{StaticResource Muted}" BorderThickness="1,0,0,1">
-                        <controls:MotionCanvas x:Name="Scene" ClipToBounds="True"/>
-                    </Border>
+                    <controls:MotionCanvas x:Name="Scene" ClipToBounds="True"/>
                 </DockPanel>
             </Border>
             <Border Grid.Row="2" Style="{StaticResource Panel}">
@@ -138,3 +135,4 @@
         </Border>
     </Grid>
 </Window>
+
