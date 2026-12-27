@@ -1,5 +1,10 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/PhyLab.Core/PhyLab.Core.csproj" />
+    <Project Path="src/PhyLab.Infrastructure/PhyLab.Infrastructure.csproj" />
+    <Project Path="src/PhyLab.WPF/PhyLab.WPF.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/PhyLab.Tests/PhyLab.Tests.csproj" />
   </Folder>
 </Solution>
