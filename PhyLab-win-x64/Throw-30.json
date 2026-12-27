@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "modelType": "ProjectileMotion",
+  "parameters": {
+    "height": 0,
+    "angleDegrees": 30,
+    "gravity": 9.81,
+    "initialVelocity": 20
+  }
+}
