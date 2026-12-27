@@ -1,0 +1,5 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/PhyLab.Core/PhyLab.Core.csproj" />
+  </Folder>
+</Solution>

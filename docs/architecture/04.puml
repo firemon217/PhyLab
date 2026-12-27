@@ -1,0 +1,33 @@
+@startuml
+!pragma layout smetana
+skinparam dpi 260
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam defaultFontColor #17344B
+skinparam ArrowColor #325772
+skinparam ArrowFontSize 14
+skinparam ArrowFontColor #17344B
+skinparam BorderColor #325772
+skinparam BackgroundColor white
+skinparam rectangleBackgroundColor #EAF3FA
+skinparam componentBackgroundColor #EAF3FA
+skinparam packageBackgroundColor #FAFCFE
+skinparam classBackgroundColor #F2F7FC
+skinparam classHeaderBackgroundColor #DCECF8
+skinparam classAttributeIconSize 0
+skinparam stereotypeFontSize 12
+skinparam nodesep 48
+skinparam ranksep 56
+hide circle
+hide empty members
+component "PhyLab.WPF\n«приложение»" as A
+component "PhyLab.Tests\n«тесты xUnit»" as T #F2F2F2
+component "PhyLab.Infrastructure\n«библиотека»" as I #FFF3D9
+component "PhyLab.Core\n«библиотека»" as C #DDF3EE
+A ..> I
+T ..> I
+I ..> C
+A ..> C
+T ..> C
+@enduml

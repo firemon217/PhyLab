@@ -1,0 +1,65 @@
+@startuml
+!pragma layout smetana
+skinparam dpi 260
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam defaultFontColor #17344B
+skinparam ArrowColor #325772
+skinparam ArrowFontSize 14
+skinparam ArrowFontColor #17344B
+skinparam BorderColor #325772
+skinparam BackgroundColor white
+skinparam rectangleBackgroundColor #EAF3FA
+skinparam componentBackgroundColor #EAF3FA
+skinparam packageBackgroundColor #FAFCFE
+skinparam classBackgroundColor #F2F7FC
+skinparam classHeaderBackgroundColor #DCECF8
+skinparam classAttributeIconSize 0
+skinparam stereotypeFontSize 12
+skinparam nodesep 48
+skinparam ranksep 56
+hide circle
+hide empty members
+class SimulationEngine {
++Advance(elapsed)
++Start()
++Pause()
++Resume()
++Reset()
+}
+interface IPhysicsModel {
++CurrentState : SimulationState
++IsCompleted : bool
++Step(deltaTime)
++Reset()
+}
+abstract class SimulationState {
++Time : double
+}
+class FreeFallModel
+class ProjectileMotionModel
+class PendulumModel
+class RungeKuttaSolver
+class FreeFallState {
+Height
+Velocity
+}
+class ProjectileState {
+X, Y
+VelocityX, VelocityY
+}
+class PendulumState {
+Angle
+AngularVelocity
+}
+SimulationEngine --> IPhysicsModel
+IPhysicsModel ..> SimulationState
+IPhysicsModel <|.. FreeFallModel
+IPhysicsModel <|.. ProjectileMotionModel
+IPhysicsModel <|.. PendulumModel
+PendulumModel ..> RungeKuttaSolver
+SimulationState <|-- FreeFallState
+SimulationState <|-- ProjectileState
+SimulationState <|-- PendulumState
+@enduml

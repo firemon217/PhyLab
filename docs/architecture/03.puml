@@ -1,0 +1,38 @@
+@startuml
+!pragma layout smetana
+skinparam dpi 260
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam defaultFontColor #17344B
+skinparam ArrowColor #325772
+skinparam ArrowFontSize 14
+skinparam ArrowFontColor #17344B
+skinparam BorderColor #325772
+skinparam BackgroundColor white
+skinparam rectangleBackgroundColor #EAF3FA
+skinparam componentBackgroundColor #EAF3FA
+skinparam packageBackgroundColor #FAFCFE
+skinparam classBackgroundColor #F2F7FC
+skinparam classHeaderBackgroundColor #DCECF8
+skinparam classAttributeIconSize 0
+skinparam stereotypeFontSize 12
+skinparam nodesep 48
+skinparam ranksep 56
+hide circle
+hide empty members
+rectangle "Настольное приложение PhyLab" #FFFFFF {
+rectangle "**Представление**\nXAML, Canvas, ScottPlot" as V
+rectangle "**Модели представления**\nCommunityToolkit.Mvvm" as M
+rectangle "**Управление опытом**\nSimulationEngine" as E
+rectangle "**Файловые сервисы**\nJSON и CSV" as S #FFF3D9
+rectangle "**Физические модели**\nПадение, бросок, маятник" as P #DDF3EE
+rectangle "**Фабрика моделей**\nPhysicsModelFactory" as F
+V <--> M : Команды и свойства
+M --> E : Запускает
+M --> S : Передаёт данные
+M --> F : Выбирает тип
+E --> P : Выполняет шаг
+F --> P : Создаёт
+}
+@enduml

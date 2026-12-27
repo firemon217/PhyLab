@@ -1,0 +1,22 @@
+@startuml
+!pragma layout smetana
+left to right direction
+skinparam monochrome true
+skinparam dpi 195
+skinparam defaultFontName Times New Roman
+skinparam defaultFontSize 17
+skinparam shadowing false
+actor Пользователь as U
+rectangle PhyLab {
+usecase "Настроить и запустить опыт" as A
+usecase "Сравнить два запуска" as B
+usecase "Управлять ходом опыта" as C
+usecase "Выгрузить измерения в CSV" as D
+usecase "Сохранить и загрузить условия" as E
+}
+U -- A
+U -- B
+U -- C
+U -- D
+U -- E
+@enduml
