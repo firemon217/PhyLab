@@ -1,6 +1,8 @@
+using PhyLab.Core.Abstractions;
+
 namespace PhyLab.Core.Models;
 
-public sealed record PendulumParameters
+public sealed record PendulumParameters : IExperimentParameters
 {
     public double Length { get; }
     public double InitialAngleDegrees { get; }

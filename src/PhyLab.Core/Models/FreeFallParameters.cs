@@ -1,6 +1,8 @@
+using PhyLab.Core.Abstractions;
+
 namespace PhyLab.Core.Models;
 
-public sealed record FreeFallParameters
+public sealed record FreeFallParameters : IExperimentParameters
 {
     public double Height { get; }
     public double Gravity { get; }

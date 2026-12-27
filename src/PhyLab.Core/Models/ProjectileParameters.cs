@@ -1,6 +1,8 @@
+using PhyLab.Core.Abstractions;
+
 namespace PhyLab.Core.Models;
 
-public sealed record ProjectileParameters
+public sealed record ProjectileParameters : IExperimentParameters
 {
     public double Height { get; }
     public double InitialVelocity { get; }
