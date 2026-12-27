@@ -1,6 +1,8 @@
 <Window x:Class="PhyLab.WPF.Views.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:plot="clr-namespace:ScottPlot.WPF;assembly=ScottPlot.WPF"
+        xmlns:controls="clr-namespace:PhyLab.WPF.Controls"
         Title="PhyLab" Width="1280" Height="700" MinWidth="1000" MinHeight="600"
         WindowStartupLocation="CenterScreen" WindowState="Maximized"
         FontFamily="Segoe UI" FontSize="16" UseLayoutRounding="True"
@@ -20,12 +22,12 @@
         <TextBlock Text="PhyLab" Foreground="{StaticResource Accent}" FontWeight="Bold"
                    FontSize="29" Margin="9,0" VerticalAlignment="Center"/>
         <DockPanel Grid.Column="1" Grid.ColumnSpan="2" Margin="18,0,0,0" VerticalAlignment="Center">
-            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" IsEnabled="False">
-                <Button Content="Открыть"/>
-                <Button Content="Сохранить" Margin="8,0"/>
-                <Button Content="Экспорт CSV"/>
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <Button Content="Открыть" Command="{Binding OpenCommand}"/>
+                <Button Content="Сохранить" Command="{Binding SaveCommand}" Margin="8,0"/>
+                <Button Content="Экспорт CSV" Command="{Binding ExportCommand}"/>
             </StackPanel>
-            <TextBlock Text="{Binding SelectedItem.Name, ElementName=Models}" FontSize="21"
+            <TextBlock Text="{Binding SelectedItem, ElementName=Models}" FontSize="21"
                        FontWeight="SemiBold" VerticalAlignment="Center"/>
         </DockPanel>
 
@@ -33,11 +35,12 @@
             <DockPanel>
                 <TextBlock DockPanel.Dock="Top" Text="МОДЕЛИ" Style="{StaticResource Section}" Margin="10,0,0,12"/>
                 <ListBox x:Name="Models" Background="Transparent" BorderThickness="0"
-                         DisplayMemberPath="Name" ScrollViewer.HorizontalScrollBarVisibility="Disabled"/>
+                         ItemsSource="{Binding ModelNames}" SelectedIndex="{Binding SelectedIndex, Mode=TwoWay}"
+                         IsEnabled="{Binding CanSwitch}" ScrollViewer.HorizontalScrollBarVisibility="Disabled"/>
             </DockPanel>
         </Border>
 
-        <Grid Grid.Row="1" Grid.Column="1" Margin="12,0" DataContext="{Binding SelectedItem, ElementName=Models}">
+        <Grid Grid.Row="1" Grid.Column="1" Margin="12,0">
             <Grid.RowDefinitions>
                 <RowDefinition Height="1.75*"/>
                 <RowDefinition Height="12"/>
@@ -45,16 +48,10 @@
             </Grid.RowDefinitions>
             <Border Style="{StaticResource Panel}">
                 <DockPanel>
-                    <TextBlock DockPanel.Dock="Top" Text="ПРЕДПРОСМОТР" Style="{StaticResource Section}"/>
+                    <TextBlock DockPanel.Dock="Top" Text="ДВИЖЕНИЕ" Style="{StaticResource Section}"/>
                     <Border Background="{StaticResource GridLines}" Margin="12,4,12,10"
                             BorderBrush="{StaticResource Muted}" BorderThickness="1,0,0,1">
-                        <Viewbox Stretch="Uniform" HorizontalAlignment="Left" VerticalAlignment="Bottom">
-                            <Canvas Width="560" Height="220">
-                                <Path Data="{Binding Trajectory}" Stroke="{StaticResource Accent}" StrokeThickness="3"/>
-                                <Ellipse Width="20" Height="20" Fill="{StaticResource Accent}"
-                                         Canvas.Left="{Binding BallLeft}" Canvas.Top="{Binding BallTop}"/>
-                            </Canvas>
-                        </Viewbox>
+                        <controls:MotionCanvas x:Name="Scene" ClipToBounds="True"/>
                     </Border>
                 </DockPanel>
             </Border>
@@ -63,33 +60,27 @@
                     <TextBlock DockPanel.Dock="Top" Text="{Binding GraphTitle}" FontWeight="SemiBold"/>
                     <TextBlock DockPanel.Dock="Bottom" Text="Время, с" Foreground="{StaticResource Muted}"
                                FontSize="13" HorizontalAlignment="Right"/>
-                    <Border Margin="12,10,12,5" BorderThickness="1,0,0,1" BorderBrush="{StaticResource Muted}">
-                        <Viewbox Stretch="Fill">
-                            <Canvas Width="560" Height="100">
-                                <Path Data="{Binding Graph}" Stroke="{StaticResource Accent}" StrokeThickness="3"/>
-                            </Canvas>
-                        </Viewbox>
-                    </Border>
+                    <plot:WpfPlot x:Name="Chart" Margin="0,3"/>
                 </DockPanel>
             </Border>
         </Grid>
 
-        <Border Grid.Row="1" Grid.Column="2" Style="{StaticResource Panel}"
-                DataContext="{Binding SelectedItem, ElementName=Models}">
+        <Border Grid.Row="1" Grid.Column="2" Style="{StaticResource Panel}">
             <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                 <StackPanel>
                     <TextBlock Style="{StaticResource Section}" Text="ПАРАМЕТРЫ"/>
-                    <ItemsControl ItemsSource="{Binding Parameters}">
+                    <ItemsControl ItemsSource="{Binding Parameters}" IsEnabled="{Binding CanEdit}">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
                                 <DockPanel Margin="0,4">
-                                    <TextBox DockPanel.Dock="Right" Width="88" Text="{Binding Value, Mode=OneWay}"
-                                             IsReadOnly="True" AutomationProperties.Name="{Binding Key}"/>
+                                    <TextBox DockPanel.Dock="Right" Width="88" Text="{Binding Value, UpdateSourceTrigger=PropertyChanged}"
+                                             AutomationProperties.Name="{Binding Key}"/>
                                     <TextBlock Text="{Binding Key}" VerticalAlignment="Center"/>
                                 </DockPanel>
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
+                    <TextBlock Text="{Binding Message}" TextWrapping="Wrap" Foreground="#FFAC92"/>
                     <Separator Margin="0,10" Background="{StaticResource Line}"/>
                     <TextBlock Style="{StaticResource Section}" Text="ИЗМЕРЕНИЯ"/>
                     <ItemsControl ItemsSource="{Binding Measurements}">
@@ -109,17 +100,39 @@
 
         <Border Grid.Row="2" Grid.ColumnSpan="3" Margin="0,12,0,0" Style="{StaticResource Panel}" Padding="12,0">
             <Grid VerticalAlignment="Center">
-                <StackPanel Orientation="Horizontal" IsEnabled="False" HorizontalAlignment="Left">
-                    <Button Content="Запустить" FontWeight="SemiBold" Background="{StaticResource Accent}"
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                    <Button Content="{Binding ActionText}" Command="{Binding ToggleCommand}" FontWeight="SemiBold" Background="{StaticResource Accent}"
                             Foreground="{StaticResource BackgroundBrush}" Padding="24,10"/>
-                    <Button Content="Сброс" Margin="10,0"/>
+                    <Button Content="Сброс" Command="{Binding ResetCommand}" Margin="10,0"/>
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
                     <TextBlock Text="Скорость" Foreground="{StaticResource Muted}" VerticalAlignment="Center" Margin="0,0,12,0"/>
-                    <Button IsEnabled="False" Content="0,5×"/>
-                    <Button IsEnabled="False" Content="1×" Foreground="{StaticResource Accent}" Background="{StaticResource Selected}"/>
+                    <Button Content="0,5×" Command="{Binding SetSpeedCommand}" CommandParameter="half">
+                        <Button.Style>
+                            <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding HalfSpeed}" Value="True">
+                                        <Setter Property="Background" Value="{StaticResource Selected}"/>
+                                        <Setter Property="Foreground" Value="{StaticResource Accent}"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+                    <Button Content="1×" Command="{Binding SetSpeedCommand}" CommandParameter="normal">
+                        <Button.Style>
+                            <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding HalfSpeed}" Value="False">
+                                        <Setter Property="Background" Value="{StaticResource Selected}"/>
+                                        <Setter Property="Foreground" Value="{StaticResource Accent}"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
                 </StackPanel>
-                <TextBlock Text="Режим просмотра" HorizontalAlignment="Right" VerticalAlignment="Center"
+                <TextBlock Text="{Binding StatusText}" HorizontalAlignment="Right" VerticalAlignment="Center"
                            Margin="0,0,10,0" Foreground="{StaticResource Accent}"/>
             </Grid>
         </Border>
