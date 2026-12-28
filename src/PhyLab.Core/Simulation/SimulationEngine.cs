@@ -66,7 +66,6 @@ public sealed class SimulationEngine
         Status = SimulationStatus.Idle;
     }
 
-    /// <summary>Получает реальное время между кадрами, без времени паузы.</summary>
     public void Advance(TimeSpan elapsed)
     {
         if (elapsed < TimeSpan.Zero)
@@ -74,13 +73,11 @@ public sealed class SimulationEngine
         if (Status != SimulationStatus.Running)
             return;
 
-        // Единица равна половине тика TimeSpan: при 0,5× не теряются нечетные тики.
         int unitsPerTick = PlaybackSpeed == 1 ? 2 : 1;
         if (elapsed.Ticks > (long.MaxValue - _pendingUnits) / unitsPerTick)
             throw new ArgumentOutOfRangeException(nameof(elapsed));
         _pendingUnits += elapsed.Ticks * unitsPerTick;
 
-        // После долгой задержки оставляем часть работы на следующие кадры.
         long steps = Math.Min(_pendingUnits / UnitsPerStep, MaxStepsPerUpdate);
         for (int i = 0; i < steps; i++)
         {

@@ -11,7 +11,6 @@ internal sealed class SimulationHistory
 
     public SimulationHistory() => Samples = _samples.AsReadOnly();
 
-    // Между регулярными отсчетами последняя точка следует за текущим кадром.
     public void Record(SimulationState state, bool permanent)
     {
         if (_hasIntermediatePoint)

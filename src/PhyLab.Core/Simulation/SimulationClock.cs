@@ -13,7 +13,6 @@ internal sealed class SimulationClock
         if (_time >= endTime)
             return endTime;
 
-        // Суммирование Кэхэна компенсирует округление при накоплении малых шагов.
         double step = deltaTime - _error;
         double next = _time + step;
         _error = (next - _time) - step;

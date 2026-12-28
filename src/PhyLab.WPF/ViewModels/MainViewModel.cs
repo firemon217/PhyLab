@@ -118,14 +118,14 @@ public sealed partial class MainViewModel : ObservableObject
         var field = Parameters[index];
         if (!double.TryParse(field.Value.Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture,
                 out var value) || !double.IsFinite(value))
-            throw new FormatException($"«{field.Key}» — введите число.");
+            throw new FormatException($"'{field.Key}' — введите число.");
         return value;
     }
 
     private static IPhysicsModel CreateCheckedModel(IExperimentParameters settings)
     {
         var model = PhysicsModelFactory.Create(settings);
-        // Проверяем пределы арифметики до замены уже открытого опыта.
+
         bool supported = settings switch
         {
             FreeFallParameters f => double.IsFinite(2 * f.Height / f.Gravity)

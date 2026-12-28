@@ -1,0 +1,27 @@
+<Window x:Class="PhyLab.WPF.Views.AssistantWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="PhyLab · Groq" Width="680" Height="525" MinWidth="500" MinHeight="360"
+ WindowStartupLocation="CenterOwner" Background="{StaticResource BackgroundBrush}"
+ Foreground="{StaticResource Text}" FontSize="16">
+ <DockPanel Margin="24">
+  <StackPanel DockPanel.Dock="Top">
+   <TextBlock x:Name="Heading" FontWeight="SemiBold" FontSize="24" Foreground="{StaticResource Accent}"/>
+   <TextBlock TextWrapping="Wrap" Margin="0,12,0,16"
+    Text="По запросу Groq получит параметры опыта, а для заключения также результаты сравнения. Прогноз ИИ может быть ошибочным."/>
+  </StackPanel>
+  <StackPanel DockPanel.Dock="Bottom" Margin="0,14,0,0">
+   <TextBlock x:Name="Hint" TextWrapping="Wrap" Margin="0,0,0,12"/>
+   <StackPanel Orientation="Horizontal">
+    <Button x:Name="Send" Click="Request" Margin="0,0,12,0"/>
+    <Button x:Name="CloseButton" IsCancel="True" Content="Закрыть"/>
+   </StackPanel>
+  </StackPanel>
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+   <StackPanel>
+    <TextBlock x:Name="Results" TextWrapping="Wrap" LineHeight="26"/>
+    <TextBlock x:Name="Conclusion" Margin="0,16,0,0" TextWrapping="Wrap" Foreground="{StaticResource Accent}"/>
+   </StackPanel>
+  </ScrollViewer>
+ </DockPanel>
+</Window>

@@ -14,7 +14,7 @@ public sealed class PendulumModel : IPhysicsModel
 
     public PendulumState CurrentState { get; private set; }
     SimulationState IPhysicsModel.CurrentState => CurrentState;
-    public bool IsCompleted => false; // Без трения опыт останавливает пользователь.
+    public bool IsCompleted => false;
 
     public PendulumModel(PendulumParameters parameters)
     {
@@ -30,7 +30,6 @@ public sealed class PendulumModel : IPhysicsModel
 
     public void Step(double deltaTime)
     {
-        // Ограничиваем фазовый шаг, чтобы крупный интервал не нарушал точность RK4.
         double count = Math.Ceiling(deltaTime / _maxStep);
         if (!double.IsFinite(count) || count > 100_000 || deltaTime <= 0)
             throw new ArgumentOutOfRangeException(nameof(deltaTime));

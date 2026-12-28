@@ -45,7 +45,6 @@ public sealed class MotionCanvas : Canvas
                 var model = (ProjectileMotionModel)vm.Model;
                 x = p.X;
                 y = p.Y;
-                // Один метр занимает одинаковое число пикселей по обеим осям.
                 scale = Math.Min(width / model.Range, height / model.MaximumHeight);
                 break;
             case PendulumState m:
@@ -141,7 +140,6 @@ public sealed class MotionCanvas : Canvas
         dc.DrawText(caption, new Point(box.X + 8, box.Y + 4));
     }
 
-    // Шаг выбирается из ряда 1, 2, 5 × 10ⁿ с учетом размера окна.
     private static double TickStep(double minimum)
     {
         double unit = Math.Pow(10, Math.Floor(Math.Log10(minimum)));

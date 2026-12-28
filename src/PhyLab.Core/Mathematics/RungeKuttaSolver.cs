@@ -1,6 +1,5 @@
 namespace PhyLab.Core.Mathematics;
 
-/// <summary>Один шаг RK4 для системы x' = v, v' = a(x).</summary>
 public static class RungeKuttaSolver
 {
     public static (double Position, double Velocity) Step(
